@@ -1,0 +1,26 @@
+{
+  "id": "fried-rice",
+  "name": "Easy Egg Fried Rice",
+  "source": "https://home-recipe-compass.lovable.app/recipes/fried-rice",
+  "prepMinutes": 10,
+  "cookMinutes": 10,
+  "servings": 2,
+  "ingredients": [
+    "400 g cold cooked rice",
+    "2 large eggs",
+    "80 g frozen peas",
+    "2 spring onions",
+    "2 tbsp light soy sauce",
+    "1 tbsp vegetable oil",
+    "1 garlic clove"
+  ],
+  "equipment": ["Large frying pan or wok", "Chopping board", "Knife", "Spatula"],
+  "steps": [
+    {"title": "Prep the aromatics", "instruction": "Slice the spring onions and finely chop the garlic. Use your fingers to break up any big clumps of cold cooked rice."},
+    {"title": "Heat the oil", "instruction": "Heat 1 tablespoon of vegetable oil in your pan over medium-high heat for about 1 minute, until the oil shimmers.", "timerSeconds": 60},
+    {"title": "Fry the garlic", "instruction": "Add the garlic and stir for about 30 seconds, until fragrant. Keep it moving so it doesn’t turn dark brown.", "timerSeconds": 30},
+    {"title": "Scramble the eggs", "instruction": "Push the garlic to one side. Crack in 2 eggs and scramble for about 1 minute, until just set.", "timerSeconds": 60},
+    {"title": "Stir-fry the rice and peas", "instruction": "Add 400 g of rice and 80 g of frozen peas. Stir-fry for 4–5 minutes, until the rice is piping hot all the way through.", "timerSeconds": 240},
+    {"title": "Season and serve", "instruction": "Pour in 2 tablespoons of light soy sauce. Add the spring onions, stir well, taste, and serve."}
+  ]
+}

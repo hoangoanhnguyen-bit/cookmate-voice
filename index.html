@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#20352a">
+  <title>CookMate Voice Chef</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="shell">
+      <a class="brand" href="/">CookMate <span>Voice Chef</span></a>
+      <a id="source" class="source" href="https://home-recipe-compass.lovable.app/recipes/fried-rice">View recipe ↗</a>
+    </div>
+  </header>
+  <main class="shell kitchen">
+    <div class="intro">
+      <div>
+        <h1 id="dish">Easy Egg Fried Rice</h1>
+        <p id="summary">10 min prep · 10 min cook · Serves 2</p>
+      </div>
+    </div>
+    <div class="columns">
+      <section class="voice panel" aria-labelledby="voiceTitle">
+        <h2 id="voiceTitle">Cook hands-free</h2>
+        <p class="lead">Ask a question, say “next step”, or start a timer. Your chef waits while you cook.</p>
+        <form id="setup" hidden>
+          <div class="field-row">
+            <label>Access code<input id="passcode" type="password" autocomplete="off" placeholder="Enter code" required maxlength="256"></label>
+            <label id="providerLabel">Voice engine<select id="provider"></select></label>
+          </div>
+          <button class="primary" id="start" type="submit">Start voice cooking</button>
+          <button class="subtle" id="startTyped" type="button">Use text chat</button>
+        </form>
+        <p id="voiceUnavailable" class="small" hidden>Live AI voice needs a server API key and access code. You can still try the spoken recipe guide.</p>
+        <div id="connected" hidden>
+          <div class="listening" id="status" data-state="connecting" role="status">
+            <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <span id="statusText">Connecting…</span>
+          </div>
+          <div id="captions" class="captions" aria-label="Conversation captions">
+            <p id="youCaption" hidden></p>
+            <p id="chefCaption">Your chef will speak first.</p>
+          </div>
+          <form id="chat">
+            <label class="visually-hidden" for="message">Message for your chef</label>
+            <div class="chat-row"><input id="message" placeholder="Type a question or command" maxlength="300" autocomplete="off"><button type="submit">Send</button></div>
+          </form>
+          <div class="session-actions"><button class="subtle" id="mute" type="button">Mute mic</button><button class="subtle" id="enableAudio" type="button" hidden>Enable audio</button><button class="subtle" id="end" type="button">End voice</button></div>
+        </div>
+        <p class="notice" id="notice" role="alert" hidden></p>
+        <p class="small" id="voicePrivacy">Microphone audio goes to the selected voice provider. This app keeps captions only for the current session.</p>
+        <button class="subtle guide" id="guide" type="button">Use spoken recipe guide</button>
+        <audio id="audio" autoplay playsinline></audio>
+      </section>
+      <section class="step panel" aria-label="Cooking progress">
+        <div class="progress-label"><span id="stepCount">Step 1 of 6</span><button class="subtle" id="repeat" type="button" aria-label="Repeat current step">Repeat</button></div>
+        <div id="progress" class="progress" aria-hidden="true"></div>
+        <div class="step-copy" aria-live="polite">
+          <h2 id="stepTitle"></h2>
+          <p id="instruction"></p>
+        </div>
+        <div id="timer" class="timer" hidden>
+          <div><p id="timerLabel">Kitchen timer</p><time id="timerTime">0:00</time></div>
+          <button id="cancelTimer" class="subtle" type="button">Cancel</button>
+        </div>
+        <button id="startTimer" class="timer-start" type="button" hidden></button>
+        <div class="navigation"><button type="button" id="previous">Back</button><button type="button" class="primary" id="next">Next step</button></div>
+      </section>
+    </div>
+    <details class="ingredients panel"><summary>Ingredients &amp; equipment</summary><div class="lists"><ul id="ingredientList"></ul><ul id="equipmentList"></ul></div></details>
+  </main>
+</body>
+</html>
