@@ -14,16 +14,16 @@ const contentTypes = {
 const control = {
   type: 'function',
   name: 'cooking_control',
-  description: 'Read or change cooking progress and manage the actual countdown. Use next for an explicitly completed step, and end only to end the session.',
+  description: 'Act on cooking intent expressed in any words. Read or change the current step, preview steps without moving, and manage the visible countdown.',
   parameters: {
     type: 'object',
     properties: {
       action: {
         type: 'string',
-        enum: ['current', 'next', 'previous', 'repeat', 'jump', 'start_timer', 'timer_status', 'cancel_timer', 'end'],
+        enum: ['current', 'next', 'previous', 'repeat', 'jump', 'preview', 'start_timer', 'replace_timer', 'timer_status', 'cancel_timer', 'end'],
       },
-      step: { type: 'integer', description: 'One-based step number for jump.' },
-      seconds: { type: 'integer', description: 'Requested timer duration in seconds. Omit to use the current step’s suggested timer.' },
+      step: { type: 'integer', description: 'One-based step number for jump or preview. Omit for a preview of the following step.' },
+      seconds: { type: 'integer', description: 'Requested full timer duration in seconds. Convert spoken amounts such as half a minute to 30. For start_timer, omit to use the current step’s suggested timer.' },
     },
     required: ['action'],
     additionalProperties: false,
@@ -84,8 +84,9 @@ async function openAI(env, instructions) {
         max_output_tokens: 512,
         audio: {
           input: {
-            transcription: { model: 'gpt-realtime-whisper', delay: 'low' },
-            turn_detection: { type: 'server_vad', silence_duration_ms: 650, interrupt_response: true },
+            noise_reduction: { type: 'far_field' },
+            transcription: { model: 'gpt-realtime-whisper', delay: 'low', language: 'en' },
+            turn_detection: { type: 'semantic_vad', eagerness: 'medium', create_response: true, interrupt_response: true },
           },
           output: { voice: 'marin' },
         },

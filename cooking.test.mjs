@@ -10,11 +10,15 @@ const recipe = JSON.parse(assets['/recipe.json']);
 test('hands-free step commands stay in order and repeat without advancing', () => {
   const meal = cooking(recipe.steps);
   assert.equal(meal.execute({ action: 'repeat' }).stepNumber, 1);
+  assert.equal(meal.execute({ action: 'preview' }).preview.title, 'Heat the oil');
+  assert.equal(meal.execute({ action: 'preview', step: 4 }).preview.title, 'Scramble the eggs');
+  assert.equal(meal.snapshot().index, 0);
   assert.equal(meal.execute({ action: 'next' }).title, 'Heat the oil');
   assert.equal(meal.execute({ action: 'repeat' }).stepNumber, 2);
   assert.equal(meal.execute({ action: 'previous' }).stepNumber, 1);
   assert.ok(meal.execute({ action: 'jump', step: 0 }).error);
   assert.equal(meal.execute({ action: 'jump', step: recipe.steps.length }).recipeComplete, false);
+  assert.equal(meal.execute({ action: 'preview' }).message, 'This is the last step.');
   assert.equal(meal.execute({ action: 'next' }).recipeComplete, true);
   assert.equal(meal.execute({ action: 'previous' }).recipeComplete, false);
 });
@@ -31,6 +35,7 @@ test('timers use step defaults and expire independently of recipe navigation', (
   now += 50000;
   assert.equal(meal.snapshot().remaining, 0);
   assert.equal(meal.execute({ action: 'start_timer', seconds: 3 }).timerRemainingSeconds, 3);
+  assert.equal(meal.execute({ action: 'replace_timer', seconds: 16 }).timerRemainingSeconds, 16);
   assert.equal(meal.execute({ action: 'cancel_timer' }).timerRemainingSeconds, null);
   assert.equal(formatTime(65), '1:05');
 });
@@ -51,6 +56,9 @@ test('session endpoint requires a passcode and grants only an ephemeral credenti
     assert.equal(expiresAfter.seconds, 60);
     assert.match(session.instructions, /Easy Egg Fried Rice/);
     assert.equal(session.tools[0].name, 'cooking_control');
+    assert.equal(session.audio.input.turn_detection.type, 'semantic_vad');
+    assert.equal(session.audio.input.turn_detection.interrupt_response, true);
+    assert.equal(session.audio.input.noise_reduction.type, 'far_field');
     return Response.json({ value: 'ephemeral-test-token' });
   });
 

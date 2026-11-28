@@ -36,12 +36,26 @@ export function cooking(steps, now = Date.now) {
         index = step - 1;
         complete = false;
         break;
-      case 'start_timer': {
-        const duration = seconds ?? steps[index].timerSeconds;
+      case 'preview': {
+        const target = step ?? index + 2;
+        if (step === undefined && target > steps.length) {
+          return { stepNumber: index + 1, message: 'This is the last step.' };
+        }
+        if (!Number.isInteger(target) || target < 1 || target > steps.length) {
+          return { error: 'Choose a step from 1 to ' + steps.length + '.' };
+        }
+        return { previewStepNumber: target, stepNumber: index + 1, preview: steps[target - 1] };
+      }
+      case 'start_timer':
+      case 'replace_timer': {
+        const duration = seconds ?? (action === 'start_timer' ? steps[index].timerSeconds : undefined);
+        if (duration === undefined) return { error: 'How long should I set the timer for?' };
         if (!Number.isInteger(duration) || duration < 1 || duration > 3600) {
           return { error: 'Choose a timer from 1 second to 1 hour.' };
         }
-        if (remaining() > 0) return { error: 'A timer is already running.', remainingSeconds: remaining() };
+        if (action === 'start_timer' && remaining() > 0) {
+          return { error: 'A timer is already running.', remainingSeconds: remaining() };
+        }
         deadline = now() + duration * 1000;
         break;
       }

@@ -96,14 +96,15 @@ export function realtime({ provider, audio, onCaption, onState, onError, onAudio
       case 'response.function_call_arguments.done':
         if (event.call_id) toolCalls.set(event.call_id, event);
         break;
-      case 'response.done':
+      case 'response.done': {
         responding = false;
+        const status = event.response?.status;
         for (const item of event.response?.output ?? []) {
           if (item.type === 'function_call' && item.call_id && !toolCalls.has(item.call_id)) {
             toolCalls.set(item.call_id, item);
           }
         }
-        if (toolCalls.size && event.response?.status !== 'cancelled') {
+        if (toolCalls.size && (status === 'completed' || status === undefined)) {
           for (const call of toolCalls.values()) {
             let result;
             try {
@@ -124,9 +125,10 @@ export function realtime({ provider, audio, onCaption, onState, onError, onAudio
         }
         toolCalls.clear();
         if (!playing) onState('ready');
-        if (event.response?.status === 'failed') onError('The chef couldn’t answer that turn. Try again.');
+        if (status === 'failed') onError('The chef couldn’t answer that turn. Try again.');
         deliverNext();
         break;
+      }
       case 'error':
         if (event.error?.code === 'token_expired') onDisconnect();
         else onError('The voice service reported an error. Try again or restart voice.');

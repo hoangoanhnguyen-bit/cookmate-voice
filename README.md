@@ -1,6 +1,6 @@
 # CookMate Voice Chef
 
-A hands-free cooking companion. Tap once to start, allow the microphone, then cook at your own pace. Try **“Repeat that,” “Next step,” “Can I use tamari instead of soy sauce?”** and **“Set a 30-second timer.”** The chef waits for you after each instruction. Voice commands update the same progress and timer you see on the screen.
+A hands-free cooking companion. Tap once to start, allow the microphone, then cook at your own pace. Speak conversationally. **“I missed that,” “I’ve finished chopping,” “Can I use tamari?”** and **“Give me half a minute on the clock”** are all ways to interact. The chef waits for you after each instruction. Voice commands update the same progress and timer you see on the screen.
 
 The demo uses CookMate’s [Easy Egg Fried Rice](https://home-recipe-compass.lovable.app/recipes/fried-rice). It supports OpenAI Realtime and Inworld Realtime, with a text-input mode and a browser-spoken recipe guide. The spoken guide uses buttons and works without provider credentials.
 
@@ -10,10 +10,9 @@ Use Node.js 22 or later. The app has no package dependencies.
 
 ```sh
 cp env.example .env.local
-npm run dev
 ```
 
-Set a private **CHEF_PASSCODE** and at least one of **OPENAI_API_KEY** or **INWORLD_API_KEY** in `.env.local`. Use your own API credentials and give the access code to your testers. Open [http://localhost:3001](http://localhost:3001). Chrome is a good starting point. Choose **Start voice cooking** or **Use text chat**.
+Set a private **CHEF_PASSCODE** and at least one of **OPENAI_API_KEY** or **INWORLD_API_KEY** in `.env.local`. Use your own API credentials and give the access code to your testers. Run `npm run dev` and open [http://localhost:3001](http://localhost:3001). Chrome is a good starting point. Choose **Start voice cooking** or **Use text chat**.
 
 ```sh
 npm test
@@ -44,4 +43,24 @@ The browser receives a one-minute OpenAI session credential or the Inworld WebRT
 2. Say **“Next step.”** The card moves to **Heat the oil**.
 3. Say **“Start a five-second timer.”** The card shows the countdown and announces when it ends.
 4. Ask **“How hot should the pan be?”** The chef answers while keeping you on the same step.
-5. Say **“End voice.”** The session closes and releases the mic.
+5. Say **“We can stop the session here.”** The session closes and releases the mic.
+
+## Check conversational voice
+
+Run the following examples with the microphone, starting on **Prep the aromatics**. Try your own wording too, and repeat the checks with kitchen noise in the background.
+
+| Say something like | Expected behavior |
+| --- | --- |
+| “I didn’t catch the bit about the onions.” | Restates the relevant part of step 1. |
+| “Hold on, I’ve still got some chopping to do.” | Waits on step 1. |
+| “What am I doing after the chopping?” | Previews **Heat the oil**. The card stays on step 1. |
+| “Okay, the chopping’s all done.” | Advances to **Heat the oil**. |
+| “How much of that do I put in?” | Gives 1 tablespoon of oil and keeps the current step. |
+| “Could you give me half a minute on the clock?” | Starts a visible 30-second countdown. |
+| “Actually, make that fifteen seconds.” | Replaces the countdown with 15 seconds. |
+| “How long should I heat the oil?” | Gives the recipe timing and the shimmering cue. The running timer continues. |
+| “Hang on, I have a question about the oil.” spoken over the chef | Stops talking and gives you the floor. |
+
+### Try a technique follow-up
+
+While on the egg step, ask **“What do you mean by whisking?”**, then **“How much whisking is enough?”**, then **“Should it have a lot of bubbles?”**. The chef should explain the motion, give a cue for these eggs, and follow what “it” refers to. The step stays on **Scramble the eggs** through all three questions. For the egg cue, see the [Culinary Institute of America’s egg cookery guide](https://www.ciachef.edu/wp-content/uploads/2024/07/egg-cookery.pdf).
